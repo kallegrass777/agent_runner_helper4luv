@@ -1,5 +1,6 @@
 /**
  * Advanced Local AI Agent (Higher Intelligence & Tool-Enabled Runtime)
+ * Version: v3.37
  * Integrates tool execution (file reading, directory listing, shell commands)
  * and state management for the local ~1GB gemma3-1b model environment.
  */
@@ -16,6 +17,7 @@ const os = require('os');
 
 class AdvancedLocalAgent {
     constructor(defaultModelKey = 'fast') {
+        this.version = 'v3.37';
         this.models = {
             fast: '/home/kallegrass/.litert-lm/models/gemma3-1b-gpu-custom',
             balanced: '/home/kallegrass/.litert-lm/models/llama3-8b-instruct',
