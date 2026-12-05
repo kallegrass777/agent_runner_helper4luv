@@ -1,0 +1,103 @@
+================================================================================
+UMFASSENDE RECHENREGELN UND MATHEMATISCHE BEWEISE
+Hipercalc ES Pro - Mathematische Referenz
+================================================================================
+
+1. ARITHMETISCHE GRUNDGESETZE (KÖRPERAXIOME)
+--------------------------------------------------------------------------------
+Seien a, b, c Element von R (Reelle Zahlen).
+
+1.1 Kommutativgesetz (Vertauschungsgesetz)
+- Addition: a + b = b + a
+- Multiplikation: a * b = b * a
+- Beweisidee: Axiomatisch in den reellen Zahlen gefordert; geometrisch veranschaulichbar durch das Vertauschen von Streckenlängen oder Flächeninhalten.
+
+1.2 Assoziativgesetz (Verknüpfungsgesetz)
+- Addition: (a + b) + c = a + (b + c)
+- Multiplikation: (a * b) * c = a * (b * c)
+
+1.3 Distributivgesetz (Verteilungsgesetz)
+- a * (b + c) = a * b + a * c
+- Beweisidee: Lässt sich für natürliche Zahlen über das Zählen von Rechteckflächen (Fläche von a mal (b + c) entspricht Summe der Teilflächen a*b und a*c) veranschaulichen.
+
+
+2. POTENZGESETZE UND IHRE BEWEISE
+--------------------------------------------------------------------------------
+Seien a, b > 0 und n, m Element von R.
+
+2.1 Produkt gleicher Basen: a^n * a^m = a^(n+m)
+- Beweis (für n, m Element von N):
+  a^n = a * a * ... * a (n-mal)
+  a^m = a * a * ... * a (m-mal)
+  => a^n * a^m = (a * ... * a [n-mal]) * (a * ... * a [m-mal]) = a * ... * a [(n+m)-mal] = a^(n+m).
+
+2.2 Quotient gleicher Basen: a^n / a^m = a^(n-m)
+- Beweis: Aus a^n = a^( (n-m) + m ) = a^(n-m) * a^m folgt durch Division durch a^m (für a != 0): a^(n-m) = a^n / a^m.
+
+2.3 Potenz einer Potenz: (a^n)^m = a^(n*m)
+- Beweis: (a^n)^m bedeutet a^n multipliziert mit sich selbst m-mal. Nach 2.1 addieren sich die Exponenten n genau m-mal, was n*m ergibt.
+
+
+3. LOGARITHMUSGESETZE UND IHRE BEWEISE
+--------------------------------------------------------------------------------
+Seien a, x, y > 0 und a != 1. Der Logarithmus log_a(x) ist diejenige Zahl c, für die a^c = x gilt.
+
+3.1 Logarithmus eines Produktes: log_a(x * y) = log_a(x) + log_a(y)
+- Beweis:
+  Setze u = log_a(x) <=> a^u = x
+  Setze v = log_a(y) <=> a^v = y
+  Dann ist x * y = a^u * a^v = a^(u+v) (nach Potenzgesetz 2.1).
+  Wende log_a auf beide Seiten an: log_a(x * y) = u + v = log_a(x) + log_a(y). Q.E.D.
+
+3.2 Logarithmus einer Potenz: log_a(x^r) = r * log_a(x)
+- Beweis:
+  Setze u = log_a(x) <=> a^u = x.
+  Dann ist x^r = (a^u)^r = a^(u*r) (nach Potenzgesetz 2.3).
+  Logarithmieren liefert: log_a(x^r) = u * r = r * log_a(x). Q.E.D.
+
+3.3 Basiswechsel (Basissatz): log_b(x) = log_a(x) / log_a(b)
+- Beweis:
+  Sei y = log_b(x) <=> b^y = x.
+  Logarithmieren zur Basis a auf beiden Seiten:
+  log_a(b^y) = log_a(x)
+  y * log_a(b) = log_a(x)
+  y = log_a(x) / log_a(b) = log_b(x). Q.E.D.
+
+
+4. TRIGONOMETRISCHE IDENTITÄTEN UND BEWEISE
+--------------------------------------------------------------------------------
+4.1 Pythagoreischer Trigonometrischer Lehrsatz: sin^2(x) + cos^2(x) = 1
+- Beweis: Im Einheitskreis (Radius r = 1) hat ein Punkt P(x, y) die Koordinaten P(cos(alpha), sin(alpha)).
+  Nach dem Satz des Pythagoras gilt für das rechtwinkgige Dreieck im Einheitskreis: x^2 + y^2 = r^2 = 1^2 = 1.
+  Daraus folgt unmittelbar: cos^2(alpha) + sin^2(alpha) = 1. Q.E.D.
+
+4.2 Additionstheoreme:
+- sin(alpha +/- beta) = sin(alpha)*cos(beta) +/- cos(alpha)*sin(beta)
+- cos(alpha +/- beta) = cos(alpha)*cos(beta) -/+ sin(alpha)*sin(beta)
+- Beweisidee: Geometrisch über Drehmatrizen in der euklidischen Ebene oder über Eulersche Formel e^(i*phi) = cos(phi) + i*sin(phi).
+
+
+5.ABLEITUNGSREGELN (DIFFERENTIALRECHNUNG) UND BEWEISE
+--------------------------------------------------------------------------------
+Seien f und g differenzierbare Funktionen.
+
+5.1 Summenregel: (f + g)'(x) = f'(x) + g'(x)
+- Beweis über den Differenzenquotienten:
+  [ (f+g)(x+h) - (f+g)(x) ] / h = [ f(x+h) + g(x+h) - f(x) - g(x) ] / h
+  = [ f(x+h) - f(x) ] / h + [ g(x+h) - g(x) ] / h
+  Grenzwert für h -> 0 liefert f'(x) + g'(x). Q.E.D.
+
+5.2 Produktregel: (f * g)'(x) = f'(x)*g(x) + f(x)*g'(x)
+- Beweis über den Differenzenquotienten:
+  [ f(x+h)g(x+h) - f(x)g(x) ] / h
+  Addiere und subtrahiere f(x)g(x+h) im Zähler:
+  = [ f(x+h)g(x+h) - f(x)g(x+h) + f(x)g(x+h) - f(x)g(x) ] / h
+  = [f(x+h) - f(x)]/h * g(x+h) + f(x) * [g(x+h) - g(x)]/h
+  Grenzwert h -> 0: f'(x)*g(x) + f(x)*g'(x). Q.E.D.
+
+5.3 Kettenregel: (f(g(x)))' = f'(g(x)) * g'(x)
+- Beweisidee: Über die Kettenregel von Differenzenquotienten (Linearisierung bei infinitesimalen Änderungen).
+
+================================================================================
+Ende der Referenz - Hipercalc ES Pro Ultra
+================================================================================
