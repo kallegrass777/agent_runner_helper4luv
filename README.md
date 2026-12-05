@@ -1,6 +1,6 @@
 # Advanced Local AI Agent & Runtime (`agent_runner.js`)
 
-Ein hochmoderner, lokaler KI-Agenten-Runtime für Debian-basierte Linux-Umgebungen, optimiert für lokale LLM-Modelle (wie Gemma 3, LLaMA 3) über Litert-LM.
+Ein hochmoderner, lokaler KI-Agenten-Runtime, optimiert für lokale LLM-Modelle (wie Gemma 3, LLaMA 3) über Litert-LM. Bisher exklusiv unter **Ubuntu** getestet – daher werden Debian-basierte Linux-Systeme (Ubuntu, Debian, Linux Mint etc.) empfohlen.
 
 ---
 
