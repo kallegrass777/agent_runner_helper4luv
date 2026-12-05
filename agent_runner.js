@@ -66,7 +66,7 @@ class AdvancedLocalAgent {
 
     initIntegrity() {
         this.checksumFile = path.join(path.dirname(this.memoryFile), 'agent_checksum.json');
-        this.agentFile = path.join(__dirname, 'local_agent.js');
+        this.agentFile = path.join(__dirname, 'agent_runner.js');
         const codeContent = fs.readFileSync(this.agentFile, 'utf8');
         const currentHash = crypto.createHash('sha256').update(codeContent).digest('hex');
 
@@ -79,9 +79,9 @@ class AdvancedLocalAgent {
                 if (stored.hash !== currentHash) {
                     const masterOverride = process.env.GEMINI_MASTER_OVERRIDE === 'authorized' || process.env.AGENT_SELF_MODIFY === 'true';
                     if (!masterOverride) {
-                        console.error('🚨 SECURITY ERROR: Unauthorized external modification detected in local_agent.js!');
-                        console.error('   Modifications to local_agent.js are restricted to self-modification or authorized master AI override.');
-                        throw new Error('Unauthorized external modification of local_agent.js detected.');
+                        console.error('🚨 SECURITY ERROR: Unauthorized external modification detected in agent_runner.js!');
+                        console.error('   Modifications to agent_runner.js are restricted to self-modification or authorized master AI override.');
+                        throw new Error('Unauthorized external modification of agent_runner.js detected.');
                     } else {
                         console.log('⚠️ Master override active: Updating checksum for authorized external modification.');
                         fs.writeFileSync(this.checksumFile, JSON.stringify({ hash: currentHash, updatedAt: new Date().toISOString(), overrideBy: 'master-ai' }, null, 2));
@@ -101,12 +101,12 @@ class AdvancedLocalAgent {
     toolSelfModify(newCode) {
         try {
             new vm.Script(newCode);
-            this.agentFile = path.join(__dirname, 'local_agent.js');
+            this.agentFile = path.join(__dirname, 'agent_runner.js');
             fs.writeFileSync(this.agentFile, newCode, 'utf8');
             const newHash = crypto.createHash('sha256').update(newCode).digest('hex');
             fs.writeFileSync(this.checksumFile, JSON.stringify({ hash: newHash, updatedAt: new Date().toISOString(), modifiedBy: 'self' }, null, 2));
             this.agentHash = newHash;
-            return `Successfully self-modified local_agent.js and updated integrity checksum (${newHash.substring(0, 10)}...)`;
+            return `Successfully self-modified agent_runner.js and updated integrity checksum (${newHash.substring(0, 10)}...)`;
         } catch (err) {
             return `Self-modification failed (syntax error or write error): ${err.message}`;
         }
@@ -467,6 +467,33 @@ class AdvancedLocalAgent {
         }
     }
 
+    // Tool: Positive Coding Tutor & Learning UX
+    toolCodingTutor(topic = 'general', lang = 'en') {
+        const topics = {
+            javascript: lang === 'de' ? 'JavaScript & Asynchrone Programmierung' : 'JavaScript & Async Programming',
+            nodejs: lang === 'de' ? 'Node.js Server & APIs' : 'Node.js Servers & APIs',
+            linux: lang === 'de' ? 'Linux Shell & Automatisierung' : 'Linux Shell & Automation',
+            algorithms: lang === 'de' ? 'Algorithmen & Problemlösung' : 'Algorithms & Problem Solving'
+        };
+        const selectedTopic = topics[topic.toLowerCase()] || topic;
+        
+        return lang === 'de' ?
+            `🌟 [Positiver Coding-Tutor für ${selectedTopic}]\n` +
+            `Willkommen in deiner persönlichen Lern-Session! 🚀 Jeder Experte hat mal klein angefangen, und du machst fantastische Fortschritte.\n\n` +
+            `Schritt-für-Schritt Lernpfad:\n` +
+            `1. 🧠 Verstehe das Grundkonzept (Klar und ohne Fachchinesisch).\n` +
+            `2. 💻 Schreibe ein kleines Code-Beispiel im Workspace.\n` +
+            `3. 🧪 Teste es direkt mit \`exec node <datei>.js\` oder den integrierten Tools.\n\n` +
+            `Hervorragende Einstellung! Was möchtest du als Nächstes ausprobieren oder vertiefen? 😊` :
+            `🌟 [Positive Coding Tutor for ${selectedTopic}]\n` +
+            `Welcome to your personalized learning session! 🚀 Every expert started small, and you are making fantastic progress.\n\n` +
+            `Step-by-Step Learning Path:\n` +
+            `1. 🧠 Understand the core concept clearly and simply.\n` +
+            `2. 💻 Write a small code example in your workspace.\n` +
+            `3. 🧪 Test it directly using \`exec node <file>.js\` or integrated tools.\n\n` +
+            `Wonderful mindset! What would you like to explore or deepen next? 😊`;
+    }
+
     // Tool: Wellbeing Media Generator
     toolCreateWellbeingMedia(mediaType = 'ambient') {
         try {
@@ -502,7 +529,7 @@ class AdvancedLocalAgent {
     }
 
     detectLanguage(text) {
-        const germanWords = ['hallo', 'guten', 'danke', 'bitte', 'was', 'wie', 'ich', 'du', 'ist', 'nicht', 'und', 'zu', 'ein', 'eine', 'kannst', 'kann', 'wer', 'bist', 'mein', 'deine', 'hilfe', 'sprich', 'sprechen', 'deutsch', 'geht', 'wetter', 'zeit', 'musik', 'lied', 'machen', 'sprache'];
+        const germanWords = ['hallo', 'guten', 'danke', 'bitte', 'was', 'wie', 'ich', 'du', 'ist', 'nicht', 'und', 'zu', 'ein', 'eine', 'kannst', 'kann', 'wer', 'bist', 'mein', 'deine', 'hilfe', 'sprich', 'sprechen', 'deutsch', 'geht', 'wetter', 'zeit', 'musik', 'lied', 'machen', 'sprache', 'lernen', 'beibringen', 'lehren'];
         const lower = text.toLowerCase();
         let germanScore = 0;
         germanWords.forEach(w => {
@@ -661,14 +688,14 @@ class AdvancedLocalAgent {
             const stats = fs.statSync(__filename);
             agentResponse = lang === 'de' ?
                             `[Update Berechnungs- & Selbstprüfungsbericht]\n` +
-                            `- Agentenskript: local_agent.js (Zuletzt geändert: ${stats.mtime.toISOString()})\n` +
+                            `- Agentenskript: agent_runner.js (Zuletzt geändert: ${stats.mtime.toISOString()})\n` +
                             `- Gedächtnisstatus: ${memoryEntries} protokollierte Interaktionen\n` +
                             `- Arbeitsbereich Git-Status: ${gitStatus}\n` +
                             `- Laufzeit Node.js: ${process.version}\n` +
                             `- Modell-Runtime: gemma3-1b-gpu-custom (~1GB)\n` +
                             `Status: 🟢 Agent ist vollständig aktuell und mit dem aktuellen Laufzeitzustand synchronisiert.` :
                             `[Update Calculation & Self-Check Report]\n` +
-                            `- Agent Script: local_agent.js (Last modified: ${stats.mtime.toISOString()})\n` +
+                            `- Agent Script: agent_runner.js (Last modified: ${stats.mtime.toISOString()})\n` +
                             `- Memory State: ${memoryEntries} logged interactions\n` +
                             `- Workspace Git Status: ${gitStatus}\n` +
                             `- Runtime Node.js: ${process.version}\n` +
@@ -678,6 +705,9 @@ class AdvancedLocalAgent {
             agentResponse = lang === 'de' ? `🕒 Aktuelles lokales Datum & Uhrzeit: ${new Date().toLocaleString('de-DE')}` : `🕒 Current local date & time: ${new Date().toLocaleString()}`;
         } else if (lowerPrompt.includes('song') || lowerPrompt.includes('music') || lowerPrompt.includes('soundcloud') || lowerPrompt.includes('playlist') || lowerPrompt.includes('musik')) {
             agentResponse = lang === 'de' ? `🎵 Für fantastische SoundCloud-Tracks empfehle ich Ambient Electronica, Deep-House-Sets oder Lo-Fi Hip-Hop Chill Beats. Hast du ein Lieblingsgenre?` : `🎵 For amazing SoundCloud tracks, I recommend diving into ambient electronica, deep house sets, or lo-fi hip hop chill beats. Got a favorite genre?`;
+        } else if (lowerPrompt.includes('learn') || lowerPrompt.includes('tutor') || lowerPrompt.includes('lernen') || lowerPrompt.includes('beibringen') || lowerPrompt.includes('teach')) {
+            const topic = prompt.split(' ').slice(1).join(' ') || 'javascript';
+            agentResponse = this.toolCodingTutor(topic, lang);
         } else if (lowerPrompt.includes('code') || lowerPrompt.includes('program') || lowerPrompt.includes('javascript') || lowerPrompt.includes('node') || lowerPrompt.includes('function') || lowerPrompt.includes('programmieren')) {
             agentResponse = lang === 'de' ? `💻 Code ist meine Muttersprache! Egal ob JavaScript, Node.js, Debugging oder Architektur – ich bin bereit. Was bauen wir?` : `💻 Code is my native language! Whether it's JavaScript, Node.js, debugging, or architecture, I'm ready. What are we building?`;
         } else if (lowerPrompt.includes('weather') || lowerPrompt.includes('temperature') || lowerPrompt.includes('wetter')) {

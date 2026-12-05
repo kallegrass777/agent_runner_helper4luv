@@ -237,6 +237,19 @@ test('AdvancedLocalAgent - Normal User Question & Smart Answer Handling', async 
     assert.ok(ansEn.includes('JavaScript') || ansEn.includes('Expert'));
 });
 
+test('AdvancedLocalAgent - Positive Coding Tutor & Learning UX', async () => {
+    const agent = new AdvancedLocalAgent();
+
+    const tutorResDe = await agent.processPrompt('lernen javascript');
+    assert.ok(typeof tutorResDe === 'string');
+    assert.ok(tutorResDe.includes('Positiver Coding-Tutor') || tutorResDe.includes('Lern-Session'));
+
+    const tutorResEn = await agent.processPrompt('tutor nodejs');
+    assert.ok(typeof tutorResEn === 'string');
+    assert.ok(tutorResEn.includes('Positive Coding Tutor') || tutorResEn.includes('Learning Session'));
+});
+
+
 
 
 
